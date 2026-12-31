@@ -40,7 +40,8 @@ define Package/dnibusybox/description
 endef
 
 define Build/Prepare
-	$(CP) $(GIT_HOME)/busybox.git/* $(PKG_BUILD_DIR)/
+	$(CP) $(GIT_HOME)/busybox.git/* $(PKG_BUILD_DIR
+	$(call PatchDir,$(PKG_BUILD_DIR),$(PATCH_DIR),)
 endef
 
 define Package/dnibusybox/config

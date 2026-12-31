@@ -1,0 +1,13 @@
+--- Makefile.orig	2026-12-31 17:46:35.609057341 +0800
++++ Makefile	2026-12-31 17:46:41.357204507 +0800
+@@ -397,7 +397,9 @@
+ -include $(srctree)/arch/$(ARCH)/Makefile
+ export KBUILD_DEFCONFIG
+ 
+-config %config: scripts_basic outputmakefile FORCE
++config: scripts_basic outputmakefile FORCE
++	$(Q)$(MAKE) $(build)=scripts/kconfig $@
++%config: scripts_basic outputmakefile FORCE
+ 	$(Q)mkdir -p include
+ 	$(Q)$(MAKE) $(build)=scripts/kconfig $@
+ 	$(Q)$(MAKE) -C $(srctree) KBUILD_SRC= .kernelrelease

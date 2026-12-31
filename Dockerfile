@@ -30,6 +30,7 @@ RUN  apt-get update \
         vim \
         gcc-4.8 \
         g++-4.8 \
+		python	\
 		openssl 
 
 RUN ln -sf /usr/bin/python3 /usr/bin/python

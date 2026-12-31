@@ -1,5 +1,5 @@
---- Makefile.orig	2026-12-31 17:46:35.609057341 +0800
-+++ Makefile	2026-12-31 17:46:41.357204507 +0800
+--- a/Makefile
++++ b/Makefile
 @@ -397,7 +397,9 @@
  -include $(srctree)/arch/$(ARCH)/Makefile
  export KBUILD_DEFCONFIG

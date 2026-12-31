@@ -1,0 +1,422 @@
+1) List the model number. If the open source code archive applies to multiple models, list each model individually.
+
+R9000
+
+2) List the version number of the firmware/software that correlates with the open source code archive.
+
+R9000-V1.0.5.38
+
+7) List the main HW platform utilized such as CPU, main chipset, RF chipset, DSP, Switch IC¡­etc.
+
+
+8) List the name, version, license, and modification status of the OS for the product
+
+Linux kernel 3.10.20, GPL, Yes
+
+9) List the name, version, license, and modification status of the boot loader for the product
+
+u-boot, 2012.04.01, GPL, Yes
+
+10) List the name, version, license, and modification status of the toolchain for the product
+
+gcc, linaro-4.8, GPL, No
+
+11) List the name, version, license, and modification status of the tools for the product
+
+genext2fs, 1.4.1, GPL, No
+
+ipkg-utils, 1.7, GPL, No
+
+lzma, 4.65, GPL, No
+
+m4, 1.4.16, GPL, No
+
+sed, 4.2.1, GPL, No
+
+squashfs, 4.2, GPL, No
+
+12) List the name, version, license, and modification status of the application modules for the product
+
+bridge-utils, 1.5, GPL, No
+
+curl, 7.29.0, GPL, No
+
+dnibusybox, 1.4.2, GPL, Yes
+
+e2fsprogs, 1.42.4, GPL, No
+
+expat, 2.0.1, GPL, No
+
+iptables, 1.4.21, GPL, Yes
+
+lua, 5.1.4, MIT, No
+
+uci, 2013-01-04, GPL, No
+
+xtables-addons, 2.3, GPL, Yes
+
+13) List the name, version, license, and modification status of the library modules for the product
+
+cyassl, 1.6.5, GPL, No
+
+ffmpeg, 2.6.9, GPL, No
+
+libexif, 0.6.17, GPL, No
+
+libflac, 1.2.1, GPL, No
+
+libid3tag, 0.15.1b, GPL, No
+
+libjpeg, v6b, GPL, No
+
+libogg, 1.1.3, GPL, No
+
+libpcap, 1.1.1, GPL, No
+
+libvorbis, 1.2.3, GPL, No
+
+ncurses, 5.7, GPL, NO
+
+openssl, 1.0.2l, Apache, Yes
+
+sqlite3, 3.6.16, GPL, No
+
+zlib, 1.2.7, GPL, Yes
+
+14) List any other relevant notes.
+
+List the name, version, license, and modification status of the application modules of the third party for the product
+
+avahi, 0.6.31, GPL, Yes
+
+db47, 4.7.25.NC, GPL, Yes
+
+expat, 2.0.1, GPL, No
+
+gdbm, 1.8.3, GPL, No
+
+gettext, 0.18.1.1, GPL, Yes
+
+libdaemon, 0.14, GPL, No
+
+libgcrypt, 1.5.0, GPL, Yes
+
+libgpg-error, 1.9, GPL, Yes
+
+libiconv, 1.11, GPL, Yes
+
+libpng, 1.4.3, GPL, Yes
+
+ufsd, 1, paragon, No
+
+aws-iot, 1.0, DNI, No
+
+base-files, base-files, GPL, No
+
+detcable, detcable, DNI, No
+
+dni-libmtd, dni-libmtd, GPL, No
+
+dnippp, 2.4.7, GPL, No
+
+ez-ipupdate, 3.0.10, GPL, No
+
+factory-tools, factory-tools, DNI, No
+
+green-download, V1.0.0, DNI, No
+
+igmpproxy, igmpproxy, GPL, No
+
+kmod-kcode, kmod-kcode, Kcode, No
+
+ndppd, 0.2.3, GPL, No
+
+net-cgi, net-cgi, BSD, No
+
+net-wall, net-wall, DNI, No
+
+net6conf, 0.2, DNI, No
+
+netatalk-utility, 1.0.0, GPL, No
+
+phddns, phddns, GPL, No
+
+qsdk-wifi-script, qsdk-wifi-script, DNI, No
+
+samba-scripts, 1.0.0, DNI, No
+
+trend-micro, trend-micro, TrendMicro, No
+
+udhcp, 0.9.8, GPL, No
+
+uhttpd, uhttpd, Apache, No
+
+wide-dhcpv6, 20080615, GPL, No
+
+wlan-common, 2.5, DNI, No
+
+zz-dni-sample, zz-dni-sample, DNI, No
+
+acl, acl, DNI, No
+
+datalib, 1.0, DNI, No
+
+dnsmasq, 2.39, GPL, No
+
+ipset, 6.24, GPL, No
+
+kmod-dnisip, kmod-dnisip, GPL, No
+
+libmnl, 1.0.3, GPL, No
+
+miniupnpd, 20070127, BSD, No
+
+net-util, net-util, DNI, No
+
+plexmediaserver, plexmediaserver, DNI, No
+
+attr, 20150220, GPL, No
+
+auto-detection-tz, 1.0, DNI, No
+
+detwan, 1.0, GPL, No
+
+dni-ntpclient, dni-ntpclient, GPL, No
+
+dni-ntpclient-qos, dni-ntpclient-qos, GPL, No
+
+dni-ripd, 0.01, DNI, No
+
+kmod-conenat, kmod-conenat, DNI, No
+
+kmod-dnshijack, kmod-dnshijack, DNI, No
+
+kmod-ftp-alg, kmod-ftp-alg, GPL, No
+
+kmod-ipv6-cone, kmod-ipv6-cone, DNI, No
+
+kmod-netgear-reject, kmod-netgear-reject, GPL, No
+
+kmod-spiadvdos, kmod-spiadvdos, DNI, No
+
+kmod-spidos, kmod-spidos, DNI, No
+
+kmod-trigger, kmod-trigger, GPL, No
+
+kmod-urlblock, kmod-urlblock, DNI, No
+
+led-control, led-control, DNI, No
+
+lib-dni-common-api, 0.1, DNI, No
+
+minidlna, 1.3.0, GPL, No
+
+net-scan, net-scan, GPL, No
+
+netatalk, 3.1.12, GPL, No
+
+netdrive, netdrive, DNI, No
+
+noip2, noip2, GPL, No
+
+ntgrddns, ntgrddns, DNI, No
+
+openvpn, 2.4.3, GPL, No
+
+proftpd, 1.3.6, GPL, No
+
+safeclib, 3.3, MIT, No
+
+trafficmeter, trafficmeter, DNI, No
+
+cryptsetup, 2.0.5, GPL, No
+
+hotplug2, hotplug2, GPL, No
+
+libjson-c, 0.12.1, GPL, No
+
+libubox, 2013-07-04, GPL, No
+
+ntgrcrypt, 1.0, DNI, No
+
+ubus, 2013-01-13, GPL, No
+
+telnetenable, telnetenable, GPL, No
+
+pot, 1, GPL, No
+
+samba4, 4.9.8, GPL, No
+
+dnica-certificates, dni-1, GPL, No
+
+alsa-lib, 1.0.24.1, GPL, No
+
+amule, 2.3.1, GPL, No
+
+artmtd, artmtd, DNI, No
+
+at, 3.1.13, GPL, No
+
+bc, 1.06, GPL, No
+
+boxlogin, 1.1.2.1, DNI, No
+
+confuse, 2.6, GPL, No
+
+dbus, 1.4.14, GPL, No
+
+disktype, disktype, GPL, No
+
+dni-bond, dni-bond, DNI, No
+
+dni-mtdoops, dni-mtdoops, GPL, No
+
+ebtables, 2.0.10-4, GPL, No
+
+eeprog, 0.7.6-tear5, GPL, No
+
+ethtool, 3.4.1, GPL, No
+
+fcgi, 2.4.0, GPL, No
+
+forked-daapd, 23.0-dni1, GPL, No
+
+inotify-tools, 3.14, GPL, No
+
+iperf3, 3.0.11, GPL, No
+
+ipp, ipp, GPL, No
+
+iproute2, 3.3.0, GPL, No
+
+iw, 3.15, GPL, No
+
+jansson, 2.4, GPL, No
+
+jq, 1.3, GPL, No
+
+kmod-dni_enet, kmod-dni_enet, DNI, No
+
+kmod-dnih323, 3.4, GPL, No
+
+kmod-dni-qos, kmod-dni-qos, DNI, No
+
+kmod-dnirtsp, 3.4, GPL, No
+
+kmod-dni-vport, kmod-dni-vport, DNI, No
+
+kmod-exfat, 1, GPL, No
+
+kmod-nat2.5, 2.5, DNI, No
+
+kmod-pptp-alg, kmod-pptp-alg, GPL, No
+
+kmod-starcraft, kmod-starcraft, DNI, No
+
+libantlr3c, 3.2, GPL, No
+
+libavl, 0.3.5, GPL, No
+
+libcryptoxx, 5.6.0, GPL, No
+
+libevent2, 2.0.19, GPL, No
+
+libnl-bf, libnl-bf, GPL, No
+
+libnl-tiny, 0.1, GPL, No
+
+libplist, 1.8, GPL, No
+
+libreadline, 5.2, GPL, No
+
+libtool, 2.4, GPL, No
+
+libunistring, 0.9.3, GPL, No
+
+libwxWidgets, 2.8.12, GPL, No
+
+libxml2, 2.7.8, GPL, No
+
+linux-atm, 2.5.2, GPL, No
+
+lltd, 0.1, MICROSOFT WINDOWS RALLY PROGRAM LICENSE, No
+
+lvm2, 2.02.91, GPL, No
+
+lzo, 2.06, GPL, No
+
+mtd-utils, 1.5.0, GPL, No
+
+mxml, 2.6, GPL, No
+
+netgear-integration-api, 1, DNI, No
+
+openvpn-easy-rsa, 2013-01-30, GPL, No
+
+opkg, opkg, GPL, No
+
+parted, 3.0, GPL, No
+
+pciutils, 3.4.1, GPL, No
+
+popt, 1.7, GPL, No
+
+ppp-nas, ppp-nas, GPL, No
+
+proccgi, proccgi, GPL, No
+
+px5g, px5g, GPL, No
+
+qca-ssdk, qca-ssdk, Dual BSD/GPL, No
+
+qca-ssdk-shell, qca-ssdk-shell, Dual BSD/GPL, No
+
+radardetect, radardetect, DNI, No
+
+radvd, 1.5, BSD, No
+
+ssmtp, 2.64, GPL, No
+
+strace, 4.8, GPL, No
+
+sysstat, 10.1.7, GPL, No
+
+tar, 1.23, GPL, No
+
+tcpdump, 3.9.8, BSD, No
+
+toolchain, toolchain, GPL, No
+
+transmission, 2.76, GPL, No
+
+uclibc++, 0.2.4, GPL, No
+
+udev, 106, GPL, No
+
+udevtrigger, 106, GPL, No
+
+utelnetd, 0.1.9, GPL, No
+
+util-linux, 2.24.1, GPL, No
+
+vmstat, vmstat, GPL, No
+
+wget, 1.17.1, GPL, No
+
+wireless-tools, 29, GPL, No
+
+xfsprogs, 3.1.7, GPL, No
+
+zebra, 0.95a, GPL, No
+
+zip, 2.32, GPL, No
+
+cifs, 6.6, GPL, No
+
+chkntfs, 1, Paragon, No
+
+openvpn-miscprogs, 1, DNI, No
+
+cloud, 1, DNI, No
+
+aws-iot-device-sdk, 1.0, Apache, No

@@ -1,0 +1,13 @@
+Index: openssl-1.0.2l/Makefile.org
+===================================================================
+--- openssl-1.0.2l.orig/Makefile.org	2017-05-25 20:54:38.000000000 +0800
++++ openssl-1.0.2l/Makefile.org	2017-06-20 17:39:02.349205258 +0800
+@@ -304,7 +304,7 @@
+ 		$(FIPSLIBDIR)fips_premain.c $(FIPSLIBDIR)fipscanister.o \
+ 		libcrypto.a $(EX_LIBS)
+ 
+-libcrypto$(SHLIB_EXT): libcrypto.a fips_premain_dso$(EXE_EXT)
++libcrypto$(SHLIB_EXT): libcrypto.a
+ 	@if [ "$(SHLIB_TARGET)" != "" ]; then \
+ 		if [ "$(FIPSCANLIB)" = "libcrypto" ]; then \
+ 			FIPSLD_LIBCRYPTO=libcrypto.a ; \

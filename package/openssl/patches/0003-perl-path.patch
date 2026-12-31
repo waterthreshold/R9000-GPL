@@ -1,0 +1,72 @@
+diff -urN openssl-1.0.2l_0626/Configure openssl-1.0.2l/Configure
+--- openssl-1.0.2l_0626/Configure	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/Configure	2017-06-27 17:33:19.849133129 +0800
+@@ -1,4 +1,4 @@
+-:
++#!/usr/bin/perl
+ eval 'exec perl -S $0 ${1+"$@"}'
+     if $running_under_some_shell;
+ ##
+diff -urN openssl-1.0.2l_0626/tools/c_rehash.in openssl-1.0.2l/tools/c_rehash.in
+--- openssl-1.0.2l_0626/tools/c_rehash.in	2017-06-27 00:00:04.959140668 +0800
++++ openssl-1.0.2l/tools/c_rehash.in	2017-06-27 17:34:46.819133119 +0800
+@@ -1,4 +1,4 @@
+-#!/usr/local/bin/perl
++#!/usr/bin/perl
+ 
+ # Perl c_rehash script, scan all files in a directory
+ # and add symbolic links to their hash values.
+diff -urN openssl-1.0.2l_0626/util/clean-depend.pl openssl-1.0.2l/util/clean-depend.pl
+--- openssl-1.0.2l_0626/util/clean-depend.pl	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/util/clean-depend.pl	2017-06-27 17:38:09.679133095 +0800
+@@ -1,4 +1,4 @@
+-#!/usr/local/bin/perl -w
++#!/usr/bin/perl -w
+ # Clean the dependency list in a makefile of standard includes...
+ # Written by Ben Laurie <ben@algroup.co.uk> 19 Jan 1999
+ 
+diff -urN openssl-1.0.2l_0626/util/mkdef.pl openssl-1.0.2l/util/mkdef.pl
+--- openssl-1.0.2l_0626/util/mkdef.pl	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/util/mkdef.pl	2017-06-27 17:40:02.539133082 +0800
+@@ -1,4 +1,4 @@
+-#!/usr/local/bin/perl -w
++#!/usr/bin/perl
+ #
+ # generate a .def file
+ #
+diff -urN openssl-1.0.2l_0626/util/mkerr.pl openssl-1.0.2l/util/mkerr.pl
+--- openssl-1.0.2l_0626/util/mkerr.pl	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/util/mkerr.pl	2017-06-27 17:44:01.369133053 +0800
+@@ -1,4 +1,4 @@
+-#!/usr/local/bin/perl -w
++#!/usr/bin/perl
+ 
+ my $config = "crypto/err/openssl.ec";
+ my $hprefix = "openssl/";
+diff -urN openssl-1.0.2l_0626/util/mkstack.pl openssl-1.0.2l/util/mkstack.pl
+--- openssl-1.0.2l_0626/util/mkstack.pl	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/util/mkstack.pl	2017-06-27 17:44:51.459133047 +0800
+@@ -1,4 +1,4 @@
+-#!/usr/local/bin/perl -w
++#!/usr/bin/perl
+ 
+ # This is a utility that searches out "DECLARE_STACK_OF()"
+ # declarations in .h and .c files, and updates/creates/replaces
+diff -urN openssl-1.0.2l_0626/util/pod2man.pl openssl-1.0.2l/util/pod2man.pl
+--- openssl-1.0.2l_0626/util/pod2man.pl	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/util/pod2man.pl	2017-06-27 17:46:47.349133033 +0800
+@@ -1,4 +1,4 @@
+-: #!/usr/bin/perl-5.005
++#!/usr/bin/perl
+     eval 'exec /usr/bin/perl -S $0 ${1+"$@"}'
+ 	if $running_under_some_shell;
+ 
+diff -urN openssl-1.0.2l_0626/util/selftest.pl openssl-1.0.2l/util/selftest.pl
+--- openssl-1.0.2l_0626/util/selftest.pl	2017-06-27 00:00:04.849140670 +0800
++++ openssl-1.0.2l/util/selftest.pl	2017-06-27 17:49:40.369133012 +0800
+@@ -1,4 +1,4 @@
+-#!/usr/local/bin/perl -w
++#!/usr/bin/perl
+ #
+ # Run the test suite and generate a report
+ #

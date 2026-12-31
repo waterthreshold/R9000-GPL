@@ -1,0 +1,9 @@
+diff -urN openssl-1.0.2l_bk/util/domd openssl-1.0.2l/util/domd
+--- openssl-1.0.2l_bk/util/domd	2017-06-27 20:14:11.749131978 +0800
++++ openssl-1.0.2l/util/domd	2017-06-27 23:30:31.969130572 +0800
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/usr/bin/env bash
+ # Do a makedepend, only leave out the standard headers
+ # Written by Ben Laurie <ben@algroup.co.uk> 19 Jan 1999
+ 

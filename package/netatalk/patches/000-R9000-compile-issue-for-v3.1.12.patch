@@ -1,0 +1,810 @@
+diff -urN netatalk-3.1.12_bk/bin/ad/ad_cp.c netatalk-3.1.12/bin/ad/ad_cp.c
+--- netatalk-3.1.12_bk/bin/ad/ad_cp.c	2019-03-20 22:10:58.553478680 +0800
++++ netatalk-3.1.12/bin/ad/ad_cp.c	2019-03-26 00:11:33.861127786 +0800
+@@ -192,7 +192,7 @@
+ int ad_cp(int argc, char *argv[], AFPObj *obj)
+ {
+     struct stat to_stat, tmp_stat;
+-    int r, ch, have_trailing_slash;
++    int i, r, ch, have_trailing_slash;
+     char *target;
+ #if 0
+     afpvol_t srcvol;
+@@ -331,7 +331,7 @@
+     /* Load .volinfo file for destination*/
+     openvol(obj, to.p_path, &dvolume);
+ 
+-    for (int i = 0; argv[i] != NULL; i++) {
++    for (i = 0; argv[i] != NULL; i++) {
+         /* Load .volinfo file for source */
+         openvol(obj, argv[i], &svolume);
+ 
+diff -urN netatalk-3.1.12_bk/bin/ad/ad_rm.c netatalk-3.1.12/bin/ad/ad_rm.c
+--- netatalk-3.1.12_bk/bin/ad/ad_rm.c	2019-03-20 22:10:58.553478680 +0800
++++ netatalk-3.1.12/bin/ad/ad_rm.c	2019-03-26 00:11:33.861127786 +0800
+@@ -134,7 +134,7 @@
+ 
+ int ad_rm(int argc, char *argv[], AFPObj *obj)
+ {
+-    int ch;
++    int ch, i;
+ 
+     pdid = htonl(1);
+     did = htonl(2);
+@@ -163,7 +163,7 @@
+     /* Set end of argument list */
+     argv[argc] = NULL;
+ 
+-    for (int i = 0; argv[i] != NULL; i++) {
++    for (i = 0; argv[i] != NULL; i++) {
+         /* Load .volinfo file for source */
+         openvol(obj, argv[i], &volume);
+ 
+diff -urN netatalk-3.1.12_bk/bin/ad/ad_util.c netatalk-3.1.12/bin/ad/ad_util.c
+--- netatalk-3.1.12_bk/bin/ad/ad_util.c	2019-03-20 22:10:58.553478680 +0800
++++ netatalk-3.1.12/bin/ad/ad_util.c	2019-03-26 00:11:33.861127786 +0800
+@@ -257,6 +257,7 @@
+ {
+     EC_INIT;
+ 
++    int i;
+     cnid_t cnid;
+     bstring rpath = NULL;
+     bstring statpath = NULL;
+@@ -273,7 +274,7 @@
+     if (l->qty == 1)
+         /* only one path element, means parent dir cnid is volume root = 2 */
+         goto EC_CLEANUP;
+-    for (int i = 0; i < (l->qty - 1); i++) {
++    for (i = 0; i < (l->qty - 1); i++) {
+         *did = cnid;
+         EC_ZERO(bconcat(statpath, l->entry[i]));
+         EC_ZERO_LOGSTR(lstat(cfrombstr(statpath), &st),
+diff -urN netatalk-3.1.12_bk/bin/misc/logger_test.c netatalk-3.1.12/bin/misc/logger_test.c
+--- netatalk-3.1.12_bk/bin/misc/logger_test.c	2019-03-20 22:10:58.553478680 +0800
++++ netatalk-3.1.12/bin/misc/logger_test.c	2019-03-26 00:11:33.861127786 +0800
+@@ -23,6 +23,7 @@
+ 
+ int main(int argc, char *argv[])
+ {
++  int i;
+   set_processname("logger_Test");
+ #if 0
+   LOG(log_severe, logtype_logger, "Logging Test starting: this should only log to syslog");
+@@ -55,7 +56,7 @@
+ 
+   /* flooding prevention check */
+   LOG(log_debug, logtype_default, "Flooding 3x");
+-  for (int i = 0; i < 3; i++) {
++  for (i = 0; i < 3; i++) {
+       LOG(log_debug, logtype_default, "Flooding...");
+   }
+   /* wipe the array */
+@@ -63,34 +64,34 @@
+ 
+   LOG(log_debug, logtype_default, "-============");
+   LOG(log_debug, logtype_default, "Flooding 5x");
+-  for (int i = 0; i < 5; i++) {
++  for (i = 0; i < 5; i++) {
+       LOG(log_debug, logtype_default, "Flooding...");
+   }
+   LOG(log_debug, logtype_default, "1"); LOG(log_debug, logtype_default, "2"); LOG(log_debug, logtype_default, "3");
+ 
+   LOG(log_debug, logtype_default, "o============");
+   LOG(log_debug, logtype_default, "Flooding 2005x");
+-  for (int i = 0; i < 2005; i++) {
++  for (i = 0; i < 2005; i++) {
+       LOG(log_debug, logtype_default, "Flooding...");
+   }
+   LOG(log_debug, logtype_default, "1"); LOG(log_debug, logtype_default, "2"); LOG(log_debug, logtype_default, "3");
+ 
+   LOG(log_debug, logtype_default, "0============");
+   LOG(log_debug, logtype_default, "Flooding 11x1");
+-  for (int i = 0; i < 11; i++) {
++  for (i = 0; i < 11; i++) {
+       LOG(log_error, logtype_default, "flooding 11x1 1");
+   }
+ 
+   LOG(log_debug, logtype_default, "1============");
+   LOG(log_debug, logtype_default, "Flooding 11x2");
+-  for (int i = 0; i < 11; i++) {
++  for (i = 0; i < 11; i++) {
+       LOG(log_error, logtype_default, "flooding 11x2 1");
+       LOG(log_error, logtype_default, "flooding 11x2 2");
+   }
+ 
+   LOG(log_debug, logtype_default, "2============");
+   LOG(log_debug, logtype_default, "Flooding 11x3");
+-  for (int i = 0; i < 11; i++) {
++  for (i = 0; i < 11; i++) {
+       LOG(log_error, logtype_default, "flooding 11x3 1");
+       LOG(log_error, logtype_default, "flooding 11x3 2");
+       LOG(log_error, logtype_default, "flooding 11x3 3");
+@@ -98,7 +99,7 @@
+ 
+   LOG(log_debug, logtype_default, "3============");
+   LOG(log_debug, logtype_default, "Flooding 11x4");
+-  for (int i = 0; i < 11; i++) {
++  for (i = 0; i < 11; i++) {
+       LOG(log_error, logtype_default, "flooding 11x4 1");
+       LOG(log_error, logtype_default, "flooding 11x4 2");
+       LOG(log_error, logtype_default, "flooding 11x4 3");
+diff -urN netatalk-3.1.12_bk/bin/misc/netacnv.c netatalk-3.1.12/bin/misc/netacnv.c
+--- netatalk-3.1.12_bk/bin/misc/netacnv.c	2019-03-20 22:10:58.553478680 +0800
++++ netatalk-3.1.12/bin/misc/netacnv.c	2019-03-26 00:11:33.861127786 +0800
+@@ -36,7 +36,7 @@
+ 
+ int main(int argc, char **argv)
+ {
+-    int opt;
++    int opt, i;
+     uint16_t flags = 0;
+     char *string, *macName = MACCHARSET;
+     char *f = NULL, *t = NULL;
+@@ -48,7 +48,7 @@
+             macName = strdup(optarg);
+             break;
+         case 'o':
+-            for (int i = 0; i < sizeof(flag_map)/sizeof(struct flag_map) - 1; i++)
++            for (i = 0; i < sizeof(flag_map)/sizeof(struct flag_map) - 1; i++)
+                 if ((strcmp(flag_map[i].flagname, optarg)) == 0)
+                     flags |= flag_map[i].flag;
+             break;
+@@ -65,7 +65,7 @@
+         printf("Usage: test [-o <conversion option> [...]] [-f <from charset>] [-t <to charset>] [-m legacy Mac charset] <string>\n");
+         printf("Defaults: -f: UTF8-MAC, -t: UTF8, -m MAC_ROMAN\n");
+         printf("Available conversion options:\n");
+-        for (int i = 0; i < (sizeof(flag_map)/sizeof(struct flag_map) - 1); i++) {
++        for (i = 0; i < (sizeof(flag_map)/sizeof(struct flag_map) - 1); i++) {
+             printf("%s\n", flag_map[i].flagname);
+         }
+         return 1;
+diff -urN netatalk-3.1.12_bk/etc/afpd/acls.c netatalk-3.1.12/etc/afpd/acls.c
+--- netatalk-3.1.12_bk/etc/afpd/acls.c	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/etc/afpd/acls.c	2019-03-26 00:11:33.865127786 +0800
+@@ -889,6 +889,7 @@
+     EC_INIT;
+     int mapped_aces = 0;
+     int entry_id = ACL_FIRST_ENTRY;
++    int i;
+     acl_entry_t e;
+     acl_tag_t tag;
+     uid_t *uid = NULL;
+@@ -957,7 +958,7 @@
+     } /* while */
+ 
+     /* Loop through the mapped ACE buffer once again, applying the mask */
+-    for (int i = mapped_aces; i > 0; i--) {
++    for (i = mapped_aces; i > 0; i--) {
+         saved_darwin_aces->darwin_ace_rights &= htonl(maskrights);
+         saved_darwin_aces++;
+     }
+diff -urN netatalk-3.1.12_bk/etc/afpd/directory.c netatalk-3.1.12/etc/afpd/directory.c
+--- netatalk-3.1.12_bk/etc/afpd/directory.c	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/etc/afpd/directory.c	2019-03-26 00:11:33.865127786 +0800
+@@ -461,6 +461,7 @@
+ {
+     EC_INIT;
+ 
++    int i;
+     struct dir *dir = NULL;
+     cnid_t cnid, did;
+     bstring rpath = NULL;
+@@ -483,7 +484,7 @@
+     EC_NULL(statpath = bfromcstr(vol->v_path));          /* 2. */
+ 
+     l = bsplit(rpath, '/');
+-    for (int i = 0; i < l->qty ; i++) {                  /* 3. */
++    for (i = 0; i < l->qty ; i++) {                  /* 3. */
+         did = cnid;
+         EC_ZERO(bcatcstr(statpath, "/"));
+         EC_ZERO(bconcat(statpath, l->entry[i]));
+diff -urN netatalk-3.1.12_bk/etc/afpd/fce_api.c netatalk-3.1.12/etc/afpd/fce_api.c
+--- netatalk-3.1.12_bk/etc/afpd/fce_api.c	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/etc/afpd/fce_api.c	2019-03-26 00:11:33.865127786 +0800
+@@ -102,7 +102,7 @@
+  * */
+ void fce_init_udp()
+ {
+-    int rv;
++    int i, rv;
+     struct addrinfo hints, *servinfo, *p;
+ 
+     if (udp_initialized == true)
+@@ -112,7 +112,7 @@
+     hints.ai_family = AF_UNSPEC;
+     hints.ai_socktype = SOCK_DGRAM;
+ 
+-    for (int i = 0; i < udp_sockets; i++) {
++    for (i = 0; i < udp_sockets; i++) {
+         struct udp_entry *udp_entry = udp_socket_list + i;
+ 
+         /* Close any pending sockets */
+@@ -150,10 +150,12 @@
+ 
+ void fce_cleanup()
+ {
++    int i;
++
+     if (udp_initialized == false )
+         return;
+ 
+-    for (int i = 0; i < udp_sockets; i++)
++    for (i = 0; i < udp_sockets; i++)
+     {
+         struct udp_entry *udp_entry = udp_socket_list + i;
+ 
+@@ -293,6 +295,7 @@
+     static char *user;
+     time_t now = time(NULL);
+     ssize_t data_len;
++    int i;
+ 
+     /* initialized ? */
+     if (first_event == true) {
+@@ -361,7 +364,7 @@
+         bdestroy(cmd);
+     }
+ 
+-    for (int i = 0; i < udp_sockets; i++) {
++    for (i = 0; i < udp_sockets; i++) {
+         int sent_data = 0;
+         struct udp_entry *udp_entry = udp_socket_list + i;
+ 
+@@ -494,6 +497,7 @@
+ {
+     static bool first_event = true;
+     const char *bname;
++    int i;
+ 
+     if (!(fce_ev_enabled & (1 << event)))
+         return AFP_OK;
+@@ -519,7 +523,7 @@
+ 	}
+ 
+ 	/* handle files which should not cause events (.DS_Store atc. ) */
+-    for (int i = 0; skip_files[i] != NULL; i++) {
++    for (i = 0; skip_files[i] != NULL; i++) {
+         if (strcmp(bname, skip_files[i]) == 0)
+ 			return AFP_OK;
+ 	}
+diff -urN netatalk-3.1.12_bk/etc/afpd/fce_util.c netatalk-3.1.12/etc/afpd/fce_util.c
+--- netatalk-3.1.12_bk/etc/afpd/fce_util.c	2019-03-20 22:10:58.541478680 +0800
++++ netatalk-3.1.12/etc/afpd/fce_util.c	2019-03-26 00:11:33.865127786 +0800
+@@ -84,7 +84,9 @@
+ 
+ void fce_initialize_history()
+ {
+-	for (int i = 0; i < FCE_HISTORY_LEN; i++) {
++ 	int i;
++
++	for (i = 0; i < FCE_HISTORY_LEN; i++) {
+ 		memset( &fce_history_list[i], 0, sizeof(fce_history_list[i]) );
+ 	}
+ }
+@@ -96,6 +98,7 @@
+ 	unsigned long oldest_entry = (unsigned long )((long)-1);
+ 	int oldest_entry_idx = -1;
+ 	struct timeval tv;
++	int i;
+ 
+ 	if (coalesce == 0)
+ 		return false;
+@@ -108,7 +111,7 @@
+ 	gettimeofday(&tv, 0);
+ 
+ 	/* Now detect events in the very near history */
+-	for (int i = 0; i < FCE_HISTORY_LEN; i++) {
++	for (i = 0; i < FCE_HISTORY_LEN; i++) {
+ 		struct fce_history *fh = &fce_history_list[i];
+ 
+ 		/* Not inited ? */
+diff -urN netatalk-3.1.12_bk/etc/afpd/main.c netatalk-3.1.12/etc/afpd/main.c
+--- netatalk-3.1.12_bk/etc/afpd/main.c	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/etc/afpd/main.c	2019-03-26 00:11:33.865127786 +0800
+@@ -191,7 +191,7 @@
+     struct sigaction	sv;
+     sigset_t            sigs;
+     int                 ret;
+-
++    int 		i;
+     /* Parse argv args and initialize default options */
+     afp_options_parse_cmdline(&obj, ac, av);
+ 
+@@ -409,7 +409,7 @@
+             break;
+         }
+ 
+-        for (int i = 0; i < asev->used; i++) {
++        for (i = 0; i < asev->used; i++) {
+             if (asev->fdset[i].revents & (POLLIN | POLLERR | POLLHUP | POLLNVAL)) {
+                 switch (asev->data[i].fdtype) {
+ 
+diff -urN netatalk-3.1.12_bk/etc/afpd/spotlight.c netatalk-3.1.12/etc/afpd/spotlight.c
+--- netatalk-3.1.12_bk/etc/afpd/spotlight.c	2019-03-20 22:10:58.541478680 +0800
++++ netatalk-3.1.12/etc/afpd/spotlight.c	2019-03-26 00:11:33.869127786 +0800
+@@ -249,10 +249,11 @@
+ {
+     EC_INIT;
+     uint64_t *cnids = NULL;
++    int i = 0;
+ 
+     EC_NULL( cnids = talloc_array(slq, uint64_t, talloc_array_length(p)) );
+ 
+-    for (int i = 0; i < talloc_array_length(p); i++) {
++    for (i = 0; i < talloc_array_length(p); i++) {
+         memcpy(&cnids[i], p->dd_talloc_array[i], sizeof(uint64_t));
+     }
+     qsort(cnids, talloc_array_length(p), sizeof(uint64_t), cnid_comp_fn);
+diff -urN netatalk-3.1.12_bk/etc/afpd/spotlight_marshalling.c netatalk-3.1.12/etc/afpd/spotlight_marshalling.c
+--- netatalk-3.1.12_bk/etc/afpd/spotlight_marshalling.c	2019-03-20 22:10:58.541478680 +0800
++++ netatalk-3.1.12/etc/afpd/spotlight_marshalling.c	2019-03-26 00:11:33.869127786 +0800
+@@ -216,7 +216,7 @@
+ static int sl_pack_CNID(sl_cnids_t *cnids, char *buf, int offset, char *toc_buf, int *toc_idx)
+ {
+     EC_INIT;
+-    int len;
++    int len, i;
+     int cnid_count = talloc_array_length(cnids->ca_cnids->dd_talloc_array);
+     uint64_t id;
+ 
+@@ -236,7 +236,7 @@
+         EC_ZERO( slvalc(buf, offset, MAX_SLQ_DAT, sl_pack_tag(cnids->ca_unkn1, cnid_count, cnids->ca_context)) );
+         offset += 8;
+ 
+-        for (int i = 0; i < cnid_count; i++) {
++        for (i = 0; i < cnid_count; i++) {
+             memcpy(&id, cnids->ca_cnids->dd_talloc_array[i], sizeof(uint64_t));
+             EC_ZERO( slvalc(buf, offset, MAX_SLQ_DAT, id) );
+             offset += 8;
+@@ -352,8 +352,9 @@
+ {
+     EC_INIT;
+     const char *type;
++    int n = 0;
+ 
+-    for (int n = 0; n < talloc_array_length(query->dd_talloc_array); n++) {
++    for (n = 0; n < talloc_array_length(query->dd_talloc_array); n++) {
+ 
+         type = talloc_get_name(query->dd_talloc_array[n]);
+ 
+diff -urN netatalk-3.1.12_bk/etc/afpd/status.c netatalk-3.1.12/etc/afpd/status.c
+--- netatalk-3.1.12_bk/etc/afpd/status.c	2019-03-20 22:10:58.541478680 +0800
++++ netatalk-3.1.12/etc/afpd/status.c	2019-03-26 00:11:33.869127786 +0800
+@@ -417,7 +417,7 @@
+ {
+     char *status = dsi->status;
+     size_t statuslen;
+-    int c, sigoff, ipok = 0;
++    int i, c, sigoff, ipok = 0;
+     const struct afp_options *options = &obj->options;
+ 
+     maxstatuslen = sizeof(dsi->status);
+@@ -427,7 +427,7 @@
+         ipok = sa4->sin_addr.s_addr ? 1 : 0;
+     } else { /* IPv6 */
+         const struct sockaddr_in6 *sa6 = (struct sockaddr_in6 *)&dsi->server;
+-        for (int i=0; i<16; i++) {
++        for (i=0; i<16; i++) {
+             if (sa6->sin6_addr.s6_addr[i]) {
+                 ipok = 1;
+                 break;
+diff -urN netatalk-3.1.12_bk/etc/afpd/volume.c netatalk-3.1.12/etc/afpd/volume.c
+--- netatalk-3.1.12_bk/etc/afpd/volume.c	2019-03-20 22:10:58.541478680 +0800
++++ netatalk-3.1.12/etc/afpd/volume.c	2019-03-26 00:12:06.201127171 +0800
+@@ -147,7 +147,7 @@
+  * @return             0 on success, -1 on error
+  */
+ #define TM_USED_CACHETIME 60    /* cache for 60 seconds */
+-static int get_tm_used(struct vol * restrict vol)
++static int get_tm_used(struct vol * __restrict vol)
+ {
+     EC_INIT;
+     long long int bandsize;
+diff -urN netatalk-3.1.12_bk/etc/netatalk/afp_mdns.c netatalk-3.1.12/etc/netatalk/afp_mdns.c
+--- netatalk-3.1.12_bk/etc/netatalk/afp_mdns.c	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/etc/netatalk/afp_mdns.c	2019-03-26 00:11:33.869127786 +0800
+@@ -95,11 +95,12 @@
+ static void *polling_thread(void *arg) {
+     // First we loop through getting the filehandles and adding them to our poll, we
+     // need to allocate our pollfd's
++    int i = 0;
+     DNSServiceErrorType error;
+     fds = calloc(svc_ref_count, sizeof(struct pollfd));
+     assert(fds);
+ 
+-    for(int i=0; i < svc_ref_count; i++) {
++    for(i = 0; i < svc_ref_count; i++) {
+         int fd = DNSServiceRefSockFD(svc_refs[i]);
+         fds[i].fd = fd;
+         fds[i].events = POLLIN;
+@@ -107,7 +108,7 @@
+ 
+     // Now we can poll and process the results...
+     while(poll(fds, svc_ref_count, -1) > 0) {
+-        for(int i=0; i < svc_ref_count; i++) {
++        for(i = 0; i < svc_ref_count; i++) {
+             if(fds[i].revents & POLLIN) {
+                 error = DNSServiceProcessResult(svc_refs[i]);
+             }
+@@ -137,13 +138,14 @@
+ static void unregister_stuff() {
+     pthread_cancel(poller);
+ 
+-    for (int i = 0; i < svc_ref_count; i++)
++    int i = 0;
++    for (i = 0; i < svc_ref_count; i++)
+         close(fds[i].fd);
+     free(fds);
+     fds = NULL;
+ 
+     if(svc_refs) {
+-        for(int i=0; i < svc_ref_count; i++) {
++        for(i = 0; i < svc_ref_count; i++) {
+             DNSServiceRefDeallocate(svc_refs[i]);
+         }
+         free(svc_refs);
+diff -urN netatalk-3.1.12_bk/include/atalk/adouble.h netatalk-3.1.12/include/atalk/adouble.h
+--- netatalk-3.1.12_bk/include/atalk/adouble.h	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/include/atalk/adouble.h	2019-03-26 00:13:24.813125677 +0800
+@@ -408,7 +408,7 @@
+ extern int ad_mode        (const char *, mode_t);
+ extern int ad_mkdir       (const char *, mode_t);
+ struct vol;
+-extern void ad_init       (struct adouble *, const struct vol * restrict);
++extern void ad_init       (struct adouble *, const struct vol * __restrict);
+ extern void ad_init_old   (struct adouble *ad, int flags, int options);
+ extern int ad_init_offsets(struct adouble *ad);
+ extern int ad_open        (struct adouble *ad, const char *path, int adflags, ...);
+diff -urN netatalk-3.1.12_bk/include/atalk/compat.h netatalk-3.1.12/include/atalk/compat.h
+--- netatalk-3.1.12_bk/include/atalk/compat.h	2019-03-20 22:10:58.533478681 +0800
++++ netatalk-3.1.12/include/atalk/compat.h	2019-03-26 00:11:33.869127786 +0800
+@@ -21,9 +21,9 @@
+ #endif
+ 
+ #if !defined(HAVE_PSELECT) || defined(__OpenBSD__)
+-extern int pselect(int, fd_set * restrict, fd_set * restrict,
+-                   fd_set * restrict, const struct timespec * restrict,
+-                   const sigset_t * restrict);
++extern int pselect(int, fd_set * __restrict, fd_set * __restrict,
++                   fd_set * __restrict, const struct timespec * __restrict,
++                   const sigset_t * __restrict);
+ #endif
+ 
+ #ifndef HAVE_FLOCK
+diff -urN netatalk-3.1.12_bk/include/atalk/ea.h netatalk-3.1.12/include/atalk/ea.h
+--- netatalk-3.1.12_bk/include/atalk/ea.h	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/include/atalk/ea.h	2019-03-26 00:11:33.869127786 +0800
+@@ -205,16 +205,16 @@
+ extern int sys_ea_copyfile(VFS_FUNC_ARGS_COPYFILE);
+ 
+ /* dbd needs access to these */
+-extern int ea_open(const struct vol * restrict vol,
+-                   const char * restrict uname,
++extern int ea_open(const struct vol * __restrict vol,
++                   const char * __restrict uname,
+                    eaflags_t eaflags,
+-                   struct ea * restrict ea);
+-extern int ea_openat(const struct vol * restrict vol,
++                   struct ea * __restrict ea);
++extern int ea_openat(const struct vol * __restrict vol,
+                      int dirfd,
+-                     const char * restrict uname,
++                     const char * __restrict uname,
+                      eaflags_t eaflags,
+-                     struct ea * restrict ea);
+-extern int ea_close(struct ea * restrict ea);
+-extern char *ea_path(const struct ea * restrict ea, const char * restrict eaname, int macname);
++                     struct ea * __restrict ea);
++extern int ea_close(struct ea * __restrict ea);
++extern char *ea_path(const struct ea * __restrict ea, const char * __restrict eaname, int macname);
+ 
+ #endif /* ATALK_EA_H */
+diff -urN netatalk-3.1.12_bk/include/atalk/vfs.h netatalk-3.1.12/include/atalk/vfs.h
+--- netatalk-3.1.12_bk/include/atalk/vfs.h	2019-03-20 22:10:58.537478681 +0800
++++ netatalk-3.1.12/include/atalk/vfs.h	2019-03-26 00:11:33.869127786 +0800
+@@ -74,19 +74,19 @@
+ #define VFS_FUNC_ARGS_REMOVE_ACL const struct vol *vol, const char *path, int dir
+ #define VFS_FUNC_VARS_REMOVE_ACL vol, path, dir
+ 
+-#define VFS_FUNC_ARGS_EA_GETSIZE const struct vol * restrict vol, char * restrict rbuf, size_t * restrict rbuflen, const char * restrict uname, int oflag, const char * restrict attruname, int fd
++#define VFS_FUNC_ARGS_EA_GETSIZE const struct vol * __restrict vol, char * __restrict rbuf, size_t * __restrict rbuflen, const char * __restrict uname, int oflag, const char * __restrict attruname, int fd
+ #define VFS_FUNC_VARS_EA_GETSIZE vol, rbuf, rbuflen, uname, oflag, attruname, fd
+ 
+-#define VFS_FUNC_ARGS_EA_GETCONTENT const struct vol * restrict vol, char * restrict rbuf, size_t * restrict rbuflen,  const char * restrict uname, int oflag, const char * restrict attruname, int maxreply, int fd
++#define VFS_FUNC_ARGS_EA_GETCONTENT const struct vol * __restrict vol, char * __restrict rbuf, size_t * __restrict rbuflen,  const char * __restrict uname, int oflag, const char * __restrict attruname, int maxreply, int fd
+ #define VFS_FUNC_VARS_EA_GETCONTENT vol, rbuf, rbuflen, uname, oflag, attruname, maxreply, fd
+ 
+-#define VFS_FUNC_ARGS_EA_LIST const struct vol * restrict vol, char * restrict attrnamebuf, size_t * restrict buflen, const char * restrict uname, int oflag, int fd
++#define VFS_FUNC_ARGS_EA_LIST const struct vol * __restrict vol, char * __restrict attrnamebuf, size_t * __restrict buflen, const char * __restrict uname, int oflag, int fd
+ #define VFS_FUNC_VARS_EA_LIST vol, attrnamebuf, buflen, uname, oflag, fd
+ 
+-#define VFS_FUNC_ARGS_EA_SET const struct vol * restrict vol, const char * restrict uname, const char * restrict attruname, const char * restrict ibuf, size_t attrsize, int oflag, int fd
++#define VFS_FUNC_ARGS_EA_SET const struct vol * __restrict vol, const char * __restrict uname, const char * __restrict attruname, const char * __restrict ibuf, size_t attrsize, int oflag, int fd
+ #define VFS_FUNC_VARS_EA_SET vol, uname, attruname, ibuf, attrsize, oflag, fd
+ 
+-#define VFS_FUNC_ARGS_EA_REMOVE const struct vol * restrict vol, const char * restrict uname, const char * restrict attruname, int oflag, int fd
++#define VFS_FUNC_ARGS_EA_REMOVE const struct vol * __restrict vol, const char * __restrict uname, const char * __restrict attruname, int oflag, int fd
+ #define VFS_FUNC_VARS_EA_REMOVE vol, uname, attruname, oflag, fd
+ 
+ /*
+@@ -122,6 +122,6 @@
+     int (*vfs_ea_remove)     (VFS_FUNC_ARGS_EA_REMOVE);
+ };
+ 
+-extern void initvol_vfs(struct vol * restrict vol);
++extern void initvol_vfs(struct vol * __restrict vol);
+ 
+ #endif /* ATALK_VFS_H */
+diff -urN netatalk-3.1.12_bk/libatalk/acl/ldap_config.c netatalk-3.1.12/libatalk/acl/ldap_config.c
+--- netatalk-3.1.12_bk/libatalk/acl/ldap_config.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/acl/ldap_config.c	2019-03-26 00:11:33.869127786 +0800
+@@ -32,7 +32,9 @@
+ 
+ void acl_ldap_freeconfig(void)
+ {
+-    for (int i = 0; ldap_prefs[i].name != NULL; i++) {
++    int i = 0;
++
++    for (i = 0; ldap_prefs[i].name != NULL; i++) {
+         if (ldap_prefs[i].intfromarray == 0 && ldap_prefs[i].strorint == 0) {
+             free(*((char **)(ldap_prefs[i].pref)));
+             *((char **)(ldap_prefs[i].pref)) = NULL;
+diff -urN netatalk-3.1.12_bk/libatalk/adouble/ad_open.c netatalk-3.1.12/libatalk/adouble/ad_open.c
+--- netatalk-3.1.12_bk/libatalk/adouble/ad_open.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/adouble/ad_open.c	2019-03-26 00:11:33.873127786 +0800
+@@ -1775,7 +1775,7 @@
+     ad_init_func(ad);
+ }
+ 
+-void ad_init(struct adouble *ad, const struct vol * restrict vol)
++void ad_init(struct adouble *ad, const struct vol * __restrict vol)
+ {
+     memset(ad, 0, sizeof(struct adouble));
+     ad->ad_vers = vol->v_adouble;
+diff -urN netatalk-3.1.12_bk/libatalk/compat/pselect.c netatalk-3.1.12/libatalk/compat/pselect.c
+--- netatalk-3.1.12_bk/libatalk/compat/pselect.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/compat/pselect.c	2019-03-26 00:11:33.873127786 +0800
+@@ -48,9 +48,9 @@
+  * and allows the user to specify a signal mask to apply during the select.
+  */
+ int
+-pselect(int count, fd_set * restrict rfds, fd_set * restrict wfds,
+-        fd_set * restrict efds, const struct timespec * restrict timo,
+-        const sigset_t * restrict mask)
++pselect(int count, fd_set * __restrict rfds, fd_set * __restrict wfds,
++        fd_set * __restrict efds, const struct timespec * __restrict timo,
++        const sigset_t * __restrict mask)
+ {
+     sigset_t omask;
+     struct timeval tvtimo, *tvp;
+diff -urN netatalk-3.1.12_bk/libatalk/unicode/charcnv.c netatalk-3.1.12/libatalk/unicode/charcnv.c
+--- netatalk-3.1.12_bk/libatalk/unicode/charcnv.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/unicode/charcnv.c	2019-03-26 00:11:33.873127786 +0800
+@@ -96,7 +96,9 @@
+ 
+ void free_charset_names(void)
+ {
+-    for (int ch = 0; ch < MAX_CHARSETS; ch++) {
++    int ch = 0;
++
++    for (ch = 0; ch < MAX_CHARSETS; ch++) {
+         if (charset_names[ch]) {
+             free(charset_names[ch]);
+             charset_names[ch] = NULL;
+diff -urN netatalk-3.1.12_bk/libatalk/util/cnid.c netatalk-3.1.12/libatalk/util/cnid.c
+--- netatalk-3.1.12_bk/libatalk/util/cnid.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/util/cnid.c	2019-03-26 00:11:33.873127786 +0800
+@@ -160,6 +160,7 @@
+ {
+     EC_INIT;
+ 
++    int i;
+     cnid_t cnid;
+     bstring rpath = NULL;
+     bstring statpath = NULL;
+@@ -173,7 +174,7 @@
+     EC_ZERO(bcatcstr(statpath, "/"));
+ 
+     l = bsplit(rpath, '/');
+-    for (int i = 0; i < l->qty ; i++) {
++    for (i = 0; i < l->qty ; i++) {
+         *did = cnid;
+ 
+         EC_ZERO( bconcat(statpath, l->entry[i]) );
+diff -urN netatalk-3.1.12_bk/libatalk/util/netatalk_conf.c netatalk-3.1.12/libatalk/util/netatalk_conf.c
+--- netatalk-3.1.12_bk/libatalk/util/netatalk_conf.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/util/netatalk_conf.c	2019-03-26 00:11:33.873127786 +0800
+@@ -80,7 +80,7 @@
+     char buf[1024], uuid[UUID_PRINTABLE_STRING_LENGTH], *p;
+     FILE *fp;
+     struct stat tmpstat;
+-    int fd;
++    int fd, i;
+     
+     if ((fp = fopen(obj->options.uuidconf, "r")) != NULL) {  /* read open? */
+         /* scan in the conf file */
+@@ -110,7 +110,7 @@
+                 p++;
+ 
+             if (sscanf(p, "%36s", uuid) == 1 ) {
+-                for (int i=0; uuid[i]; i++)
++                for (i=0; uuid[i]; i++)
+                     uuid[i] = toupper(uuid[i]);
+                 LOG(log_debug, logtype_afpd, "get_uuid('%s'): UUID: '%s'", volname, uuid);
+                 fclose(fp);
+@@ -607,6 +607,7 @@
+     char        *p, *q;
+     bstring     dbpath = NULL;
+     bstring     global_path_tmp = NULL;
++    struct vol 	*vol = NULL;
+ 
+     strlcpy(path, path_in, MAXPATHLEN);
+ 
+@@ -623,7 +624,7 @@
+ 
+     /* Once volumes are loaded, we never change options again, we just delete em when they're removed from afp.conf */
+ 
+-    for (struct vol *vol = Volumes; vol; vol = vol->v_next) {
++    for (vol = Volumes; vol; vol = vol->v_next) {
+         if (STRCMP(name, ==, vol->v_localname) && vol->v_deleted) {
+             /* 
+              * reloading config, volume still present, nothing else to do,
+@@ -1720,6 +1721,7 @@
+     char *user = NULL, *prw;
+     regmatch_t match[1];
+     size_t abspath_len;
++    int i;
+ 
+     LOG(log_debug, logtype_afpd, "getvolbypath(\"%s\")", path);
+ 
+@@ -1764,7 +1766,7 @@
+ 
+     int secnum = atalk_iniparser_getnsec(obj->iniconfig);
+ 
+-    for (int i = 0; i < secnum; i++) { 
++    for (i = 0; i < secnum; i++) { 
+         secname = atalk_iniparser_getsecname(obj->iniconfig, i);
+         if (STRCMP(secname, ==, INISEC_HOMES))
+             break;
+diff -urN netatalk-3.1.12_bk/libatalk/vfs/ea_ad.c netatalk-3.1.12/libatalk/vfs/ea_ad.c
+--- netatalk-3.1.12_bk/libatalk/vfs/ea_ad.c	2019-03-20 22:10:58.549478680 +0800
++++ netatalk-3.1.12/libatalk/vfs/ea_ad.c	2019-03-26 00:11:33.873127786 +0800
+@@ -120,7 +120,7 @@
+  *
+  * Verifies magic and version.
+  */
+-static int unpack_header(struct ea * restrict ea)
++static int unpack_header(struct ea * __restrict ea)
+ {
+     int ret = 0;
+     unsigned int count = 0;
+@@ -203,7 +203,7 @@
+  *
+  * adjust ea->ea_count in case an ea entry deletetion is detected
+  */
+-static int pack_header(struct ea * restrict ea)
++static int pack_header(struct ea * __restrict ea)
+ {
+     unsigned int count = 0, eacount = 0;
+     uint16_t uint16;
+@@ -299,8 +299,8 @@
+  * Grow array ea->ea_entries[]. If ea->ea_entries is still NULL, start allocating.
+  * Otherwise realloc and put entry at the end. Increments ea->ea_count.
+  */
+-static int ea_addentry(struct ea * restrict ea,
+-                       const char * restrict attruname,
++static int ea_addentry(struct ea * __restrict ea,
++                       const char * __restrict attruname,
+                        size_t attrsize,
+                        int bitmap)
+ {
+@@ -390,8 +390,8 @@
+  * We therefor currently just break with an error.
+  * On return the header file is still r/w locked.
+  */
+-static int create_ea_header(const char * restrict uname,
+-                            struct ea * restrict ea)
++static int create_ea_header(const char * __restrict uname,
++                            struct ea * __restrict ea)
+ {
+     int fd = -1, err = 0;
+     char *ptr;
+@@ -452,9 +452,9 @@
+  * Creates/overwrites EA file.
+  *
+  */
+-static int write_ea(const struct ea * restrict ea,
+-                    const char * restrict attruname,
+-                    const char * restrict ibuf,
++static int write_ea(const struct ea * __restrict ea,
++                    const char * __restrict attruname,
++                    const char * __restrict ibuf,
+                     size_t attrsize)
+ {
+     int fd = -1, ret = AFP_OK;
+@@ -520,7 +520,7 @@
+  * Marks it as unused just by freeing name and setting it to NULL.
+  * ea_close and pack_buffer must honor this.
+  */
+-static int ea_delentry(struct ea * restrict ea, const char * restrict attruname)
++static int ea_delentry(struct ea * __restrict ea, const char * __restrict attruname)
+ {
+     int ret = 0;
+     unsigned int count = 0;
+@@ -561,7 +561,7 @@
+  *
+  * Returns: 0 on success, -1 on error
+  */
+-static int delete_ea_file(const struct ea * restrict ea, const char *eaname)
++static int delete_ea_file(const struct ea * __restrict ea, const char *eaname)
+ {
+     int ret = 0;
+     char *eafile;
+@@ -609,7 +609,7 @@
+  * Dirs: "dir" -> "dir/.AppleDouble/.Parent::EA"
+  * "file" with EA "myEA" -> "file/.AppleDouble/file::EA:myEA"
+  */
+-char *ea_path(const struct ea * restrict ea, const char * restrict eaname, int macname)
++char *ea_path(const struct ea * __restrict ea, const char * __restrict eaname, int macname)
+ {
+     const char *adname;
+     static char pathbuf[MAXPATHLEN + 1];
+@@ -658,10 +658,10 @@
+  * file is either read or write locked depending on the open flags.
+  * When you're done with struct ea you must call ea_close on it.
+  */
+-int ea_open(const struct vol * restrict vol,
+-            const char * restrict uname,
++int ea_open(const struct vol * __restrict vol,
++            const char * __restrict uname,
+             eaflags_t eaflags,
+-            struct ea * restrict ea)
++            struct ea * __restrict ea)
+ {
+     int ret = 0;
+     char *eaname;
+@@ -832,11 +832,11 @@
+  * file is either read or write locked depending on the open flags.
+  * When you're done with struct ea you must call ea_close on it.
+  */
+-int ea_openat(const struct vol * restrict vol,
++int ea_openat(const struct vol * __restrict vol,
+               int dirfd,
+-              const char * restrict uname,
++              const char * __restrict uname,
+               eaflags_t eaflags,
+-              struct ea * restrict ea)
++              struct ea * __restrict ea)
+ {
+     int ret = 0;
+     int cwdfd = -1;
+@@ -883,7 +883,7 @@
+  * Flushes and then closes and frees all resouces held by ea handle.
+  * Pack data in ea into ea_data, then write ea_data to disk
+  */
+-int ea_close(struct ea * restrict ea)
++int ea_close(struct ea * __restrict ea)
+ {
+     int ret = 0; 
+     unsigned int count = 0;
+diff -urN netatalk-3.1.12_bk/test/afpd/afpfunc_helpers.c netatalk-3.1.12/test/afpd/afpfunc_helpers.c
+--- netatalk-3.1.12_bk/test/afpd/afpfunc_helpers.c	2019-03-20 22:10:58.553478680 +0800
++++ netatalk-3.1.12/test/afpd/afpfunc_helpers.c	2019-03-26 00:11:33.877127786 +0800
+@@ -64,6 +64,7 @@
+ 
+ static int push_path(char **bufp, const char *name)
+ {
++    int i;
+     int len = 0;
+     int slen = strlen(name);
+     char *p = *bufp;
+@@ -72,7 +73,7 @@
+     PUSHVAL(p, uint32_t, kTextEncodingUTF8, len); /* text encoding hint */
+     PUSHVAL(p, uint16_t, htons(slen), len);
+     if (slen) {
+-        for (int i = 0; i < slen; i++) {
++        for (i = 0; i < slen; i++) {
+             if (name[i] == '/')
+                 p[i] = 0;
+             else

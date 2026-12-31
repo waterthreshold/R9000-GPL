@@ -1,0 +1,28 @@
+diff -urN netatalk-3.1.12_bk/etc/afpd/volume.c netatalk-3.1.12/etc/afpd/volume.c
+--- netatalk-3.1.12_bk/etc/afpd/volume.c	2019-03-27 17:45:20.814283026 +0800
++++ netatalk-3.1.12/etc/afpd/volume.c	2019-03-27 17:52:17.942275096 +0800
+@@ -662,8 +662,10 @@
+ #ifdef SERVERTEXT
+         /* kill ourself with SIGUSR2 aka msg pending */
+         if (volume->v_cdb) {
++#if 0
+             setmessage("Something wrong with the volume's CNID DB, using temporary CNID DB instead."
+                        "Check server messages for details!");
++#endif
+             kill(getpid(), SIGUSR2);
+             /* deactivate cnid caching/storing in AppleDouble files */
+         }
+diff -urN netatalk-3.1.12_bk/libatalk/cnid/dbd/cnid_dbd.c netatalk-3.1.12/libatalk/cnid/dbd/cnid_dbd.c
+--- netatalk-3.1.12_bk/libatalk/cnid/dbd/cnid_dbd.c	2019-03-27 17:45:20.822283026 +0800
++++ netatalk-3.1.12/libatalk/cnid/dbd/cnid_dbd.c	2019-03-27 17:57:02.066269694 +0800
+@@ -59,6 +59,10 @@
+     select(0, NULL, NULL, NULL, &tv);
+ }
+ 
++#ifndef AI_NUMERICSERV
++#define AI_NUMERICSERV 0
++#endif
++
+ static int tsock_getfd(const char *host, const char *port)
+ {
+     int sock = -1;

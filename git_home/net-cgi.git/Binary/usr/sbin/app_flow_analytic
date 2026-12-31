@@ -1,0 +1,13 @@
+#!/bin/sh
+
+case $1 in
+"GetCurrentBandwidthByMAC")
+		cat /tmp/netscan/tm_app_flow_bak |grep $2 |awk '{up+=$4}{down+=$6}{print up,down}' |tail -1 > /tmp/netscan/bandwidth_by_mac
+	;;
+"SetOOKLASpeedTestStart")
+	ps -www|grep ookla |grep -v grep 2>&-|cut -d ' ' -f 1 |xargs kill -9
+	;;
+"list_access_control_device")
+	cat /tmp/netscan/idle_devices |awk '{print $2}' >/tmp/netscan/offline_mac
+	;;
+esac

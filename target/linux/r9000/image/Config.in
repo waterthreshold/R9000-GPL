@@ -1,0 +1,4 @@
+config TARGET_MODELNAME_LIST
+	string "Define the model name&&image name list for R9000"
+	depends TARGET_r9000
+	default "R9000:R9000"

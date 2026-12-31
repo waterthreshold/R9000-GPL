@@ -1,0 +1,22 @@
+--- libcryptoxx-5.6.0/secblock.h.org	2015-11-26 15:49:01.398951414 +0800
++++ libcryptoxx-5.6.0/secblock.h	2015-11-26 15:41:55.406965964 +0800
+@@ -94,7 +94,7 @@
+ 
+ 	pointer allocate(size_type n, const void * = NULL)
+ 	{
+-		CheckSize(n);
++		this->CheckSize(n);
+ 		if (n == 0)
+ 			return NULL;
+ 
+--- libcryptoxx-5.6.0/algebra.cpp.org	2015-11-26 15:59:40.598929582 +0800
++++ libcryptoxx-5.6.0/algebra.cpp	2015-11-26 15:45:29.606958648 +0800
+@@ -58,7 +58,7 @@
+ 	Element g[3]={b, a};
+ 	unsigned int i0=0, i1=1, i2=2;
+ 
+-	while (!Equal(g[i1], this->Identity()))
++	while (!this->Equal(g[i1], this->Identity()))
+ 	{
+ 		g[i2] = Mod(g[i0], g[i1]);
+ 		unsigned int t = i0; i0 = i1; i1 = i2; i2 = t;

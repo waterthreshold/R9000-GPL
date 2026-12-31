@@ -1,0 +1,15 @@
+--- cryptsetup-2.0.5/src/cryptsetup.c	2018-10-27 23:34:57.000000000 +0800
++++ cryptsetup-2.0.5/src/cryptsetup.c.new	2020-06-15 15:10:53.100665698 +0800
+@@ -587,10 +587,12 @@
+ 		r = -EINVAL;
+ 		break;
+ 	case CRYPT_INACTIVE:
++		/*
+ 		if (path)
+ 			log_std("%s is inactive.\n", action_argv[0]);
+ 		else
+ 			log_std("%s/%s is inactive.\n", crypt_get_dir(), action_argv[0]);
++		*/
+ 		r = -ENODEV;
+ 		break;
+ 	case CRYPT_ACTIVE:

@@ -1,0 +1,56 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2013-2014 OpenWrt.org
+
+START=00
+
+get_time()
+{
+	#Get Month
+	Month=$1
+	if [ "$Month" == "Jan" ]; then
+		MM=01
+	elif [ "$Month" == "Feb" ]; then
+		MM=02
+	elif [ "$Month" == "Mar" ]; then
+		MM=03
+	elif [ "$Month" == "Apr" ]; then
+		MM=04
+	elif [ "$Month" == "May" ]; then
+		MM=05
+	elif [ "$Month" == "Jun" ]; then
+		MM=06
+	elif [ "$Month" == "Jul" ]; then
+		MM=07
+	elif [ "$Month" == "Aug" ]; then
+		MM=08
+	elif [ "$Month" == "Sep" ]; then
+		MM=09
+	elif [ "$Month" == "Oct" ]; then
+		MM=10
+	elif [ "$Month" == "Nov" ]; then
+		MM=11
+	elif [ "$Month" == "Dec" ]; then
+		MM=12
+	fi
+	#Get daily
+	daily_old=$2
+	if [ $daily_old -lt 10 ];then
+		daily="0$daily_old"
+	else
+		daily=$daily_old
+	fi
+	echo "$MM$daily" > /tmp/monday.txt
+}
+
+boot() {
+	FW_YY=`cat /firmware_time | awk '{print $6}'`
+	FW_MM=`cat /firmware_time | awk '{print $2}'`
+	FW_DD=`cat /firmware_time | awk '{print $3}'`
+	FW_HH=`cat /firmware_time | awk '{print $4}' | cut -d ":" -f 1`
+	FW_mm=`cat /firmware_time | awk '{print $4}' | cut -d ":" -f 2`
+	get_time $FW_MM $FW_DD
+
+	date -s $(cat /tmp/monday.txt)$FW_HH$FW_mm$FW_YY
+	rm -rf /tmp/monday.txt
+}
+

@@ -1,0 +1,63 @@
+#! /bin/bash
+bin=${0##*/}
+
+gen_makefile()
+{
+       echo "\
+#
+#      Copyright (C) 2007 Delta Networks Inc.
+#
+
+CC = gcc
+
+FILES = main.o arp.o bios.o dni_system.o
+FILES2 = devscan.o bios.o\
+    " >Makefile
+
+       if [ -z ${feature} ]; then
+       echo "\
+CFLAGS += -Wall -Wunused -g -O2\
+    " >>Makefile
+       else
+       echo "\
+CFLAGS += -Wall -Wunused -g -O2 -D_GNU_SOURCE -D${feature}\
+    " >>Makefile
+       fi
+
+       echo "\
+all : net-scan dev-scan
+net-scan : \$(FILES)
+	\$(CC) \$(CFLAGS) \$(FILES) -o \$@ -lconfig
+	@echo \"make \$@ finished on \`date\`\"
+
+dev-scan : \$(FILES2)
+	\$(CC) \$(CFLAGS) \$(FILES2) -o \$@
+	@echo \"make \$@ finished on \`date\`\"
+
+%.o : %.c
+	\$(CC) \$(CFLAGS) -c $<
+
+clean:
+	rm -f *.o
+	rm -f net-scan dev-scan\
+    " >>Makefile
+}
+
+usage()
+{
+       printf "%s\n" \
+                   "Usage: ${bin} <option>" \
+                   "       --support_musl_libc   (optional) Enable it when your project support musl libc compile." \
+                   "       --help          display this message."
+}
+
+while true
+do
+       [ "x$1" = "x" ] && break
+       case $1 in
+               "--support_musl_libc")
+                       feature=SUPPORT_MUSL_LIBC; shift ;;
+               *) usage; break ;;
+       esac
+done
+gen_makefile
